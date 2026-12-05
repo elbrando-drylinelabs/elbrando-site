@@ -14,10 +14,12 @@ Because the site reads from GitHub, this repo has to stay **public**. If it's ev
 | `public/hot-toddy.html` | Hot Toddy recipe (served at `/hot-toddy`) |
 | `public/harvest-punch.html` | Harvest Punch recipe (served at `/harvest-punch`), with its own cranberry color scheme |
 | `public/harvest-daiquiri.html` | Forwards the old `/harvest-daiquiri` address to `/harvest-punch` |
-| `public/white-russian.html` | White Russian (served at `/white-russian`), espresso-and-cream color scheme, adapted from Delish |
-| `public/classic-martini.html` | Classic Martini (served at `/classic-martini`), steel-and-olive color scheme, adapted from Delish |
+| `public/christmas-white-russian.html` | el Brando Christmas White Russian (served at `/christmas-white-russian`): caramel vodka, Kahlúa, peppermint schnapps, cream. Adapted from Delish |
+| `public/white-russian.html` | Forwards the old `/white-russian` address to `/christmas-white-russian` |
+| `public/vodka-martini.html` | el Brando Vodka Martini (served at `/vodka-martini`): vodka, dry vermouth, orange bitters, blue cheese olives or a twist. Adapted from Delish |
+| `public/classic-martini.html` | Forwards the old `/classic-martini` address to `/vodka-martini` |
 | `public/espresso-martini.html` | Espresso Martini (served at `/espresso-martini`), dark-roast color scheme, adapted from The Kitchn |
-| `public/bar.html` | Guest bar display (served at `/bar`): White Russian, Classic Martini and Espresso Martini on one no-scroll screen for an iPad Pro, poured from batched bases. Not linked from the home page and hidden from search engines. |
+| `public/bar.html` | Guest bar display (served at `/bar`): Christmas White Russian, Vodka Martini and Espresso Martini on one no-scroll screen for an iPad Pro, poured from batched bases. Not linked from the home page and hidden from search engines. |
 | `public/favicon.svg` | Browser-tab icon for the home page |
 | `public/favicon-<recipe>.svg` | Browser-tab icon for each recipe page (each page's `rel="icon"` line points at its own) |
 | `public/robots.txt` | Search-engine rules |
