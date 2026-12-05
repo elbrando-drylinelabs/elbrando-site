@@ -17,6 +17,7 @@ Because the site reads from GitHub, this repo has to stay **public**. If it's ev
 | `public/white-russian.html` | White Russian (served at `/white-russian`), espresso-and-cream color scheme, adapted from Delish |
 | `public/classic-martini.html` | Classic Martini (served at `/classic-martini`), steel-and-olive color scheme, adapted from Delish |
 | `public/espresso-martini.html` | Espresso Martini (served at `/espresso-martini`), dark-roast color scheme, adapted from The Kitchn |
+| `public/bar.html` | Guest bar display (served at `/bar`): White Russian, Classic Martini and Espresso Martini on one no-scroll screen for an iPad Pro, poured from batched bases. Not linked from the home page and hidden from search engines. |
 | `public/favicon.svg` | Browser-tab icon for the home page |
 | `public/favicon-<recipe>.svg` | Browser-tab icon for each recipe page (each page's `rel="icon"` line points at its own) |
 | `public/robots.txt` | Search-engine rules |

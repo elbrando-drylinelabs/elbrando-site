@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tonight's Bar · elbrando</title>
+<meta name="description" content="Guest bar card: White Russian, Classic Martini and Espresso Martini, with what's in each and how to pour it from the batched fixings.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1a06">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tonight's Bar">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://elbrando.com/bar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Guest bar display. Built to fill one iPad Pro screen (11" or 13") with no scrolling,
+   in landscape (three columns) or portrait (three rows). Each card uses its drink's palette. */
+:root {
+  --bg:#0f1a06; --ink:#f3ecd9; --ink-muted:#b8b996; --gold:#d1a55c;
+  --pad:clamp(14px, 2.2vmin, 30px);
+  --gap:clamp(10px, 1.6vmin, 22px);
+  --body:clamp(15px, calc(1.1vw + 0.7vh), 26px);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; overflow:hidden; background:var(--bg); }
+body {
+  height:100vh; height:100dvh;
+  padding:max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+  display:grid; grid-template-rows:auto 1fr; gap:var(--gap);
+  color:var(--ink); font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size:var(--body); line-height:1.4;
+  background:
+    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(154,179,125,.16), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 0% 100%, rgba(76,113,22,.24), transparent 70%),
+    var(--bg);
+  -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+
+/* ---- header */
+.top { display:flex; align-items:center; gap:clamp(10px, 1.4vmin, 18px); }
+.top img { width:clamp(40px, 6vmin, 72px); height:auto; }
+.top h1 { font-family:Fraunces, Georgia, serif; font-weight:600; font-size:clamp(26px, 4.6vmin, 54px); line-height:1; letter-spacing:-.02em; }
+.top h1 em { font-style:italic; font-weight:500; color:var(--gold); }
+.top p { margin-left:auto; max-width:30em; text-align:right; color:var(--ink-muted); font-size:.8em; line-height:1.35; }
+
+/* ---- cards */
+.drinks { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--gap); min-height:0; }
+.drink {
+  --c-bg:#000; --c-raised:#111; --c-line:#333; --c-ink:#fff; --c-muted:#ccc; --c-accent:#fff; --c-edge:#fff; --c-glow:transparent;
+  position:relative; min-height:0; overflow:hidden;
+  display:flex; flex-direction:column; gap:clamp(10px, 2vmin, 26px);
+  padding:clamp(14px, 2.2vmin, 28px);
+  color:var(--c-ink);
+  background:radial-gradient(ellipse 80% 45% at 100% 0%, var(--c-glow), transparent 70%), var(--c-bg);
+  border:1px solid var(--c-line); border-top:clamp(5px, .7vmin, 8px) solid var(--c-edge); border-radius:clamp(14px, 2vmin, 22px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.drink.wr { --c-bg:#1a110b; --c-raised:#2a1c13; --c-line:#45301f; --c-ink:#f6ecdd; --c-muted:#cbb59d; --c-accent:#e3b878; --c-edge:#6b4027; --c-glow:rgba(239,227,207,.12); --c-on:#24160d; }
+.drink.cm { --c-bg:#0d1416; --c-raised:#182327; --c-line:#2b3a3f; --c-ink:#eef0ea; --c-muted:#a9b7b4; --c-accent:#b4c35a; --c-edge:#6f8a2c; --c-glow:rgba(180,195,90,.12); --c-on:#141c1e; }
+.drink.em { --c-bg:#120c09; --c-raised:#22170f; --c-line:#3a281a; --c-ink:#f4e9dc; --c-muted:#c3ad97; --c-accent:#d79a5c; --c-edge:#8a5530; --c-glow:rgba(215,154,92,.14); --c-on:#20140c; }
+
+.head { display:flex; align-items:flex-end; gap:clamp(8px, 1.2vmin, 14px); }
+.head svg { flex:none; width:clamp(58px, 11vmin, 140px); height:auto; margin:0 0 -2px -4px; }
+.head h2 { font-family:Fraunces, Georgia, serif; font-weight:600; font-size:clamp(26px, 5vmin, 60px); line-height:1; letter-spacing:-.015em; }
+.head h2 em { display:block; font-style:italic; font-weight:500; color:var(--c-accent); }
+
+.label { font-size:.68em; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--c-muted); margin-bottom:.35em; }
+
+.in { background:var(--c-raised); border:1px solid var(--c-line); border-radius:12px; padding:.7em .85em; }
+.in p { font-size:.95em; }
+.in b { color:var(--c-accent); font-weight:600; }
+
+ol { list-style:none; counter-reset:s; display:flex; flex-direction:column; gap:.7em; }
+ol li { counter-increment:s; position:relative; padding-left:2.1em; }
+ol li::before { content:counter(s); position:absolute; left:0; top:-.05em; width:1.5em; height:1.5em; border-radius:50%;
+  background:var(--c-accent); color:var(--c-on); font:600 .95em/1.5em Fraunces, Georgia, serif; text-align:center; }
+ol li strong { font-weight:600; }
+.amt { color:var(--c-accent); font-weight:600; white-space:nowrap; }
+
+.garnish { margin-top:auto; display:flex; align-items:center; gap:.55em; font-size:.9em; color:var(--c-muted); border-top:1px dashed var(--c-line); padding-top:.7em; }
+.garnish b { color:var(--c-ink); font-weight:600; }
+
+/* ---- portrait: three rows, each card laid out side to side */
+@media (orientation: portrait) {
+  :root { --body:clamp(14px, calc(1.25vw + 0.6vh), 24px); }
+  .head svg { width:clamp(48px, 8.5vmin, 110px); }
+  .head h2 { font-size:clamp(24px, 4.4vmin, 52px); }
+  .top p { display:none; }
+  .drinks { grid-template-columns:1fr; grid-template-rows:repeat(3, minmax(0, 1fr)); }
+  .drink { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.25fr); grid-template-rows:auto 1fr auto; column-gap:clamp(14px, 2.4vmin, 28px); row-gap:clamp(8px, 1.2vmin, 14px); }
+  .head { grid-column:1; grid-row:1; }
+  .in { grid-column:1; grid-row:2; align-self:start; }
+  .steps { grid-column:2; grid-row:1 / span 2; align-self:center; }
+  .garnish { grid-column:1 / span 2; grid-row:3; }
+}
+
+/* Tap anywhere for fullscreen where the browser allows it. */
+.hint { position:fixed; right:12px; bottom:10px; font-size:11px; color:rgba(243,236,217,.35); pointer-events:none; }
+@media (display-mode: standalone), (display-mode: fullscreen) { .hint { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/coqui.svg" alt="" width="72" height="72">
+  <h1>Tonight's <em>bar</em></h1>
+  <p>Everything's mixed and ready. Here's what's in each drink and how to finish it. Help yourself, and cheers!</p>
+</header>
+
+<main class="drinks">
+  <article class="drink wr" aria-labelledby="wr-h">
+    <div class="head">
+      <svg class="glass" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="bar-kahlua" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6b4027"/>
+        <stop offset="1" stop-color="#2e180c"/>
+      </linearGradient>
+      <clipPath id="bar-rocks"><path d="M27 62 L30 130 C30.3 134 32 135 36 135 H84 C88 135 89.7 134 90 130 L93 62 Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#bar-rocks)">
+      <rect x="20" y="66" width="80" height="80" fill="url(#bar-kahlua)"/>
+      <path d="M20 66 H100 V86 C92 90 86 84 78 89 C70 94 64 86 56 91 C48 96 40 88 32 93 C27 96 23 93 20 95 Z" fill="#efe3cf"/>
+      <path d="M40 92 C44 100 52 98 56 106 C59 112 54 118 58 124" fill="none" stroke="#e8d8bd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <path d="M70 92 C66 100 72 104 68 112" fill="none" stroke="#e8d8bd" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+      <g fill="#ffffff" opacity=".16" stroke="#ffffff" stroke-opacity=".45" stroke-width="1">
+        <rect x="38" y="70" width="20" height="18" rx="3" transform="rotate(-8 48 79)"/>
+        <rect x="62" y="74" width="19" height="17" rx="3" transform="rotate(10 71 82)"/>
+        <rect x="48" y="104" width="18" height="16" rx="3" transform="rotate(4 57 112)"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#e8e4d6" stroke-width="2.6" stroke-linejoin="round" opacity=".9">
+      <path d="M25 60 L28.5 131 C29 137.5 32 140 37 140 H83 C88 140 91 137.5 91.5 131 L95 60"/>
+      <path d="M30 127 H90" stroke-width="1.6" opacity=".55"/>
+    </g>
+    <ellipse cx="60" cy="60" rx="35" ry="3.6" fill="none" stroke="#e8e4d6" stroke-width="2.2" opacity=".9"/>
+    <path d="M34 72 L37 122" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>
+  </svg>
+      <h2 id="wr-h">White <em>Russian</em></h2>
+    </div>
+    <div class="in">
+      <p class="label">What's in it</p>
+      <p><b>White Russian base:</b> vodka and Kahlúa, already mixed. Plus heavy cream.</p>
+    </div>
+    <div class="steps">
+      <p class="label">Make it</p>
+      <ol>
+        <li><strong>Fill a rocks glass</strong> with ice.</li>
+        <li><strong>Pour</strong> <span class="amt">3 oz</span> of the White Russian base.</li>
+        <li><strong>Float</strong> <span class="amt">1 oz</span> of cream on top. Sip it layered or give it a stir.</li>
+      </ol>
+    </div>
+    <p class="garnish"><span aria-hidden="true">&#9670;</span><span><b>No garnish.</b> Skip the cream and it's a Black Russian.</span></p>
+  </article>
+
+  <article class="drink cm" aria-labelledby="cm-h">
+    <div class="head">
+      <svg class="glass" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="bar-gin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eef1e4"/>
+        <stop offset="1" stop-color="#cfd8c4"/>
+      </linearGradient>
+      <clipPath id="bar-cone-gin"><path d="M17 40 L60 96 L103 40 Z"/></clipPath>
+    </defs>
+    
+    <g clip-path="url(#bar-cone-gin)">
+      <rect x="10" y="46" width="100" height="70" fill="url(#bar-gin)" opacity=".42"/>
+      <rect x="10" y="46" width="100" height="2" fill="#ffffff" opacity=".7"/>
+    </g>
+    <path d="M86 16 L50 80" stroke="#c9b27a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="86" cy="16" r="2.6" fill="#c9b27a"/>
+    <g transform="rotate(-60 60 63)">
+      <ellipse cx="60" cy="63" rx="9" ry="7" fill="#6f8a2c"/>
+      <ellipse cx="57.5" cy="60.5" rx="3" ry="1.8" fill="#a7bd5a" opacity=".7"/>
+      <circle cx="67" cy="63" r="3" fill="#c8452f"/>
+    </g>
+    <g fill="none" stroke="#e8e4d6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9">
+      <path d="M15 38 L58 95.5 C59 97 61 97 62 95.5 L105 38"/>
+      <path d="M60 97 V138"/>
+      <path d="M60 138 C52 139 40 140.5 36 142.5 C34 144 36 145.5 40 145.5 H80 C84 145.5 86 144 84 142.5 C80 140.5 68 139 60 138"/>
+    </g>
+    <ellipse cx="60" cy="38" rx="45" ry="3.6" fill="none" stroke="#e8e4d6" stroke-width="2.2" opacity=".9"/>
+    <path d="M27 46 L48 74" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>
+    
+  </svg>
+      <h2 id="cm-h">Classic <em>Martini</em></h2>
+    </div>
+    <div class="in">
+      <p class="label">What's in it</p>
+      <p><b>Martini batch:</b> gin or vodka with a splash of dry vermouth, already mixed and ice-cold in the freezer.</p>
+    </div>
+    <div class="steps">
+      <p class="label">Make it</p>
+      <ol>
+        <li><strong>Take a chilled</strong> martini glass.</li>
+        <li><strong>Pour</strong> <span class="amt">3¾ oz</span> of the martini batch straight from the freezer. No ice, no shaking.</li>
+        <li><strong>Garnish</strong> and enjoy.</li>
+      </ol>
+    </div>
+    <p class="garnish"><span aria-hidden="true">&#9670;</span><span><b>Garnish:</b> an olive on a pick or a twist of lemon peel.</span></p>
+  </article>
+
+  <article class="drink em" aria-labelledby="em-h">
+    <div class="head">
+      <svg class="glass" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="bar-espresso" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a2614"/>
+        <stop offset="1" stop-color="#1c0d06"/>
+      </linearGradient>
+      <clipPath id="bar-cone-esp"><path d="M17 40 L60 96 L103 40 Z"/></clipPath>
+    </defs>
+    
+    <g clip-path="url(#bar-cone-esp)">
+      <rect x="10" y="47" width="100" height="70" fill="url(#bar-espresso)" opacity=".97"/>
+      <rect x="10" y="44" width="100" height="6" fill="#c98f55"/>
+      <rect x="10" y="44" width="100" height="2" fill="#e5b886"/>
+    </g>
+    <g fill="none" stroke="#e8e4d6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9">
+      <path d="M15 38 L58 95.5 C59 97 61 97 62 95.5 L105 38"/>
+      <path d="M60 97 V138"/>
+      <path d="M60 138 C52 139 40 140.5 36 142.5 C34 144 36 145.5 40 145.5 H80 C84 145.5 86 144 84 142.5 C80 140.5 68 139 60 138"/>
+    </g>
+    <ellipse cx="60" cy="38" rx="45" ry="3.6" fill="none" stroke="#e8e4d6" stroke-width="2.2" opacity=".9"/>
+    <path d="M27 46 L48 74" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>
+    <g fill="#3a1d0d" stroke="#1c0d06" stroke-width=".6">
+      <ellipse cx="49" cy="41.5" rx="4.6" ry="3" transform="rotate(-14 49 41.5)"/>
+      <ellipse cx="60" cy="40.5" rx="4.6" ry="3"/>
+      <ellipse cx="71" cy="41.5" rx="4.6" ry="3" transform="rotate(14 71 41.5)"/>
+    </g>
+    <g fill="none" stroke="#8a5530" stroke-width=".9" stroke-linecap="round">
+      <path d="M45.5 42.3 C47.5 41 50.5 41.6 52.5 40.6"/>
+      <path d="M56 40.6 C58 39.6 62 41.4 64 40.4"/>
+      <path d="M67.5 40.6 C69.5 41.6 72.5 41 74.5 42.3"/>
+    </g>
+  </svg>
+      <h2 id="em-h">Espresso <em>Martini</em></h2>
+    </div>
+    <div class="in">
+      <p class="label">What's in it</p>
+      <p><b>Espresso martini base:</b> espresso, vodka, coffee liqueur and simple syrup, already mixed and chilled.</p>
+    </div>
+    <div class="steps">
+      <p class="label">Make it</p>
+      <ol>
+        <li><strong>Pour</strong> <span class="amt">4½ oz</span> of the base into a shaker half full of ice.</li>
+        <li><strong>Shake hard</strong> for 20 seconds, until the shaker is frosty. That's what makes the foam.</li>
+        <li><strong>Strain</strong> into a chilled martini glass.</li>
+      </ol>
+    </div>
+    <p class="garnish"><span aria-hidden="true">&#9670;</span><span><b>Garnish:</b> float 3 coffee beans on the foam.</span></p>
+  </article>
+</main>
+
+<p class="hint" id="hint">Tap to go full screen</p>
+<script>
+(function () {
+  // Keep the screen awake while the bar is open (supported on recent iPadOS Safari).
+  var lock = null;
+  function wake() {
+    if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", wake);
+  wake();
+
+  // Tap anywhere: full screen where supported, and retry the wake lock with a user gesture.
+  var hint = document.getElementById("hint");
+  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) hint.textContent = "";
+  document.addEventListener("click", function () {
+    wake();
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+      try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+    hint.textContent = "";
+  });
+})();
+</script>
+</body>
+</html>
